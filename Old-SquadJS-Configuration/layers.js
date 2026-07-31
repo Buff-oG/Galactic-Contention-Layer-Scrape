@@ -1,9 +1,3 @@
-//TO BE SCRAPPED SOON
-//TO BE SCRAPPED SOON
-//TO BE SCRAPPED SOON
-//TO BE SCRAPPED SOON
-//TO BE SCRAPPED SOON
-
 import axios from 'axios';
 
 import Logger from 'core/logger';
@@ -27,8 +21,8 @@ class Layers {
     this.layers = [];
 
     Logger.verbose('Layers', 1, 'Pulling layers...');
-    const response = await axios.post( // Change get to post for mod support
-      'http://hub.afocommunity.com/api/layers.json', [2428425228]
+    const response = await axios.get(
+      'https://raw.githubusercontent.com/Buff-oG/Galactic-Contention-Layer-Scrape/refs/heads/main/Scrape/gc.json'
     );
 
     for (const layer of response.data.Maps) {
@@ -51,8 +45,8 @@ class Layers {
     return null;
   }
 
-  getLayerByName(name) {
-    return this.getLayerByCondition((layer) => layer.name === name);
+  getLayerById(layerId) {
+    return this.getLayerByCondition((layer) => layer.layerid === layerId);
   }
 
   getLayerByClassname(classname) {
