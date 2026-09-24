@@ -43,7 +43,15 @@ By default, SquadJS pulls its layer list from the official Squad layer data, whi
 
 5. **Point the config at `gc.json` using the RAW URL** (see below).
 
-6. **Restart SquadJS.**
+6. **index.js must be installed or replaced inside:**
+
+  ```
+   SquadJS/
+   └── squad-server/
+       └── index.js   ← put it here
+   ```
+
+7. **Restart SquadJS.**
 
 ---
 
